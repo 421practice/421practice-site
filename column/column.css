@@ -66,6 +66,19 @@ h1, h2, h3 { font-weight: 700; word-break: auto-phrase; }
 .entries a:hover h2 { text-decoration: underline; text-underline-offset: 5px; }
 .entries p { margin: 0; color: var(--ink-2); font-size: 0.95rem; }
 
+/* ジャンル（2026-11-16〜）。色は HP・Instagram運用/genre.py と同じ。税金・制度は事務所の青緑 */
+.genres { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.genres button { font: inherit; font-size: 0.9rem; padding: 6px 14px; border: 1px solid var(--aqua); border-radius: 4px; background: #fff; color: var(--aqua-dark); cursor: pointer; }
+.genres button[aria-pressed="true"] { background: var(--aqua); color: #fff; }
+.entries li[data-genre] div::before { display: inline-block; margin: 0 10px 4px 0; padding: 1px 8px; border: 1px solid; border-radius: 3px; font-size: 0.75rem; font-weight: 700; }
+.entries li[data-genre="tax"] div::before { content: "税金・制度"; color: var(--aqua-dark); }
+.entries li[data-genre="keiei"] div::before { content: "経営のヒント"; color: #3d7a5a; }
+.entries li[data-genre="marke"] div::before { content: "ロアくんのマーケ教室"; color: #d9822b; }
+.entries li[data-genre="keiri"] div::before { content: "経理を楽に"; color: #9c7b4f; }
+.entries li[data-genre="souzoku"] div::before { content: "相続"; color: #6b5b8c; }
+article ol { margin: 0 0 1em; padding-left: 1.5em; }
+article ol li { margin-bottom: 0.4em; }
+
 /* Article */
 .meta { margin: 12px 0 0; font-size: 0.85rem; color: var(--ink-3); }
 article { padding-bottom: 56px; border-top: 2px solid var(--aqua); }
@@ -118,3 +131,4 @@ footer a { color: var(--ink-2); }
 .insta img { flex: none; width: 90px; height: auto; }
 .insta span { font-size: 0.9rem; color: var(--ink-2); }
 .insta b { display: block; font-size: 1.05rem; color: var(--aqua-dark); }
+.back + .back { margin-left: 24px; }

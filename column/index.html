@@ -49,9 +49,19 @@
 
   <h1 class="list-title">税金・経営のお役立ち情報</h1>
 
+  <!-- ジャンルの切り替え（2026-11-16〜）。記事の li に data-genre を付ける（記号は HP・Instagram運用/genre.py）。記事が無いジャンルのボタンは隠れる -->
+  <nav class="genres" aria-label="ジャンル">
+    <button type="button" data-genre="" aria-pressed="true">すべて</button>
+    <button type="button" data-genre="tax">税金・制度</button>
+    <button type="button" data-genre="keiei">経営のヒント</button>
+    <button type="button" data-genre="marke">ロアくんのマーケ教室</button>
+    <button type="button" data-genre="keiri">経理を楽に</button>
+    <button type="button" data-genre="souzoku">相続</button>
+  </nav>
+
   <!-- 新しい記事はここに追加（上が最新）。画像は HP・Instagram運用/コラム画像/eyecatch.py で作る -->
   <ul class="entries">
-    <li><a href="2026-12-inshizei.html">
+    <li data-genre="tax"><a href="2026-12-inshizei.html">
       <img src="img/2026-12-inshizei.png" alt="" width="1200" height="630" loading="lazy">
       <div>
         <time datetime="2026-11-10">2026年11月10日</time>
@@ -59,7 +69,7 @@
         <p>印紙は書類の中身で決まります。領収書の印紙の額、貼り忘れたとき、減らす方法</p>
       </div>
     </a></li>
-    <li><a href="2026-11-nenmatsu-chosei.html">
+    <li data-genre="tax"><a href="2026-11-nenmatsu-chosei.html">
       <img src="img/2026-11-nenmatsu-chosei.png" alt="" width="1200" height="630" loading="lazy">
       <div>
         <time datetime="2026-11-10">2026年11月10日</time>
@@ -71,9 +81,31 @@
 
   <a class="insta" href="https://www.instagram.com/frenchbulldog_tax_office/">
     <img src="img/roa_peek.png" alt="" width="271" height="221">
-    <span><b>Instagramもやってるよ</b>@frenchbulldog_tax_office　毎週火曜に更新</span>
+    <span><b>Instagramもやってるよ</b>@frenchbulldog_tax_office　毎週火曜・木曜に更新</span>
   </a>
 </main>
+
+<script>
+// ジャンルの切り替え。?genre=marke のように開くと、そのジャンルだけを出す
+(function () {
+  var items = document.querySelectorAll('.entries li');
+  var buttons = document.querySelectorAll('.genres button');
+  function show(g) {
+    items.forEach(function (li) { li.hidden = !!g && li.dataset.genre !== g; });
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.genre === g ? 'true' : 'false'); });
+  }
+  buttons.forEach(function (b) {
+    var g = b.dataset.genre;
+    if (g && !document.querySelector('.entries li[data-genre="' + g + '"]')) { b.hidden = true; return; }
+    b.addEventListener('click', function () {
+      show(g);
+      history.replaceState(null, '', g ? '?genre=' + g : location.pathname);
+    });
+  });
+  var q = new URLSearchParams(location.search).get('genre') || '';
+  show(document.querySelector('.genres button[data-genre="' + q + '"]:not([hidden])') ? q : '');
+})();
+</script>
 
 <footer>
   <div class="wrap">

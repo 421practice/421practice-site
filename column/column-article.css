@@ -1,0 +1,89 @@
+/* コラムの記事ページ用（C2ブランド）。column-top.css のあとに読む。
+   ヘッダー・メニュー・フッター・色の変数は column-top.css のもの。ここは記事の本文の見た目だけ。
+   水色は線だけに使う（塗らない）。コーラルの文字は読みにくいので使わない。 */
+:root { --body-weight: 400; }
+
+.narrow { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+/* 記事の頭（淡いピーチの帯を画面の幅いっぱいに） */
+.page-head { padding: 36px 0 30px; background: var(--peach-pale); box-shadow: 0 0 0 100vmax var(--peach-pale); clip-path: inset(0 -100vmax); }
+.kicker { margin: 0 0 10px; font-family: var(--head-font); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.04em; color: var(--brown); }
+.page-head h1 { font-size: clamp(1.5rem, 4.2vw, 2.2rem); line-height: 1.45; color: var(--brown); }
+.page-head h1::after { content: ""; display: block; width: 56px; height: 6px; background: var(--blue); margin-top: 18px; border-radius: 3px; }
+.page-head .lead { margin: 14px 0 0; font-size: 1.05rem; }
+.meta { margin: 16px 0 0; font-size: 0.88rem; color: var(--brown-2); }
+.meta a { color: inherit; }
+.eyecatch { display: block; width: 100%; height: auto; margin: 28px 0 8px; border-radius: 12px; }
+
+/* 本文 */
+article { padding-bottom: 72px; font-size: 1.0625rem; line-height: 1.95; font-weight: var(--body-weight); }
+article p { margin: 0 0 1.2em; }
+article b { font-weight: 700; }
+article img { max-width: 100%; height: auto; }
+article a { color: var(--brown); text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+article a:hover { background: var(--peach-pale); }
+
+article h2 { margin: 56px 0 18px; font-size: 1.4rem; line-height: 1.5; }
+article h2::after { content: ""; display: block; width: 52px; height: 6px; background: var(--blue); margin-top: 10px; border-radius: 3px; }
+article h3 { margin: 36px 0 10px; padding-left: 12px; border-left: 4px solid var(--coral); font-size: 1.15rem; font-weight: 700; line-height: 1.5; }
+
+article ul, article ol { margin: 0 0 1.2em; padding-left: 1.4em; }
+article li { margin-bottom: 0.6em; }
+article ul li::marker { color: var(--coral); }
+article ol li::marker { font-family: var(--head-font); font-weight: 800; color: var(--brown); }
+
+/* 大事な数字 */
+.figure { margin: 24px 0; padding: 14px 12px; background: #fff; border-top: 2px solid var(--blue); border-bottom: 2px solid var(--blue); text-align: center; font-family: var(--head-font); font-size: 1.3rem; font-weight: 800; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.figure em { font-style: normal; background: linear-gradient(transparent 60%, var(--peach) 60%); }
+
+/* ロアくんのひとこと */
+.roa { display: flex; align-items: flex-end; gap: 14px; margin: 28px 0 0; }
+.roa img { flex: none; width: 96px; height: auto; }
+.roa p { position: relative; margin: 0 0 12px; padding: 14px 18px; background: #fff; border: 2px solid var(--coral); border-radius: 22px; font-size: 0.98rem; line-height: 1.8; }
+.roa p::before { content: ""; position: absolute; left: -8px; bottom: 20px; width: 12px; height: 12px; background: #fff; border-left: 2px solid var(--coral); border-bottom: 2px solid var(--coral); transform: rotate(45deg); }
+.roa b { display: block; font-family: var(--head-font); font-size: 0.82rem; color: var(--brown-2); }
+
+/* こんな方に・途中の案内 */
+.for-whom { margin: 22px 0 0; padding: 16px 20px; background: var(--beige); border-left: 4px solid var(--coral); }
+.for-whom p { margin: 0; }
+
+/* 注意書き・出典 */
+.small { font-size: 0.88rem; line-height: 1.8; color: var(--brown-2); }
+article > :not(.small) + .small { margin-top: 40px; }
+.small a { color: inherit; }
+
+/* 相談の案内 */
+.office { margin: 48px 0 0; padding: 28px; background: #fff; border: 2px solid var(--blue); border-radius: 22px; }
+.office h2 { margin: 0 0 12px; font-size: 1.25rem; }
+.office p { margin: 0 0 0.6em; }
+.office p:last-child { margin: 0; }
+
+/* 一覧へ戻る */
+.back { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin: 32px 12px 0 0; padding: 0 26px; background: #fff; border: 2px solid var(--brown); border-radius: 999px; font-weight: 700; text-decoration: none; }
+.back::before { content: "←"; content: "←" / ""; }
+.back:hover { background: var(--beige); }
+
+/* これから使う部品（表・図・引用）。表は <div class="table-scroll" tabindex="0" role="region" aria-label="表"> で包む */
+.table-scroll { margin: 24px 0; overflow-x: auto; -webkit-overflow-scrolling: touch; background: #fff; border: 1px solid var(--brown-3); }
+article > table { display: block; overflow-x: auto; }
+article table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.95rem; line-height: 1.6; }
+article th, article td { padding: 10px 14px; border-bottom: 1px solid var(--brown-3); text-align: left; vertical-align: top; }
+article th { background: var(--beige); font-weight: 700; white-space: nowrap; }
+article tr:last-child td { border-bottom: 0; }
+article figure { margin: 28px 0; }
+article figure img { display: block; border-radius: 12px; }
+article figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--brown-2); text-align: center; }
+article blockquote { margin: 24px 0; padding: 4px 0 4px 18px; border-left: 4px solid var(--blue); }
+
+/* スマホ */
+@media (max-width: 640px) {
+  .page-head { padding: 26px 0 22px; }
+  article { font-size: 1rem; line-height: 1.9; }
+  article h2 { margin: 44px 0 14px; font-size: 1.25rem; }
+  .figure { font-size: 1.1rem; }
+  .roa img { width: 72px; }
+  .roa p { padding: 12px 14px; font-size: 0.95rem; }
+  .office { padding: 22px 18px; }
+  .back { display: flex; margin: 12px 0 0; }
+  .back:first-of-type { margin-top: 32px; }
+}

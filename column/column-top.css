@@ -168,3 +168,4 @@ footer a { color: var(--beige); }
   footer .logo img { width: 220px; }
 }
 footer .wrap > p a { display: inline-block; padding: 10px 0; }
+.hero .eng, .hero .supervisor { color: var(--brown); }

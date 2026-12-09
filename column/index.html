@@ -13,84 +13,140 @@
 <meta property="og:url" content="https://421practice.co.jp/column/">
 <meta property="og:image" content="https://421practice.co.jp/column/img/2026-11-nenmatsu-chosei.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#6099ae">
+<meta name="theme-color" content="#F8CDB8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d2a3f'/%3E%3Cpath d='M9 12h14M9 20h14' stroke='%23c8392e' stroke-width='2.5'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="column.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="column-top.css">
 </head>
 <body>
-<header class="site">
-  <div class="wrap head">
-    <a class="office-name" href="https://nakano-taxo.tkcnf.com/"><img src="office-name.png" alt="中野徹税理士事務所" width="446" height="60"></a>
-    <p class="tel">初回面談1時間無料です<a href="tel:0792638528">079-263-8528</a><small>9:00〜17:00（平日）</small></p>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="https://nakano-taxo.tkcnf.com/"><img src="img/logo_kihon.png" alt="中野徹税理士事務所" width="1306" height="212"></a>
+    <div class="top-tel">
+      <p class="free">初回面談1時間無料</p>
+      <p class="tel"><a href="tel:0792638528">079-263-8528</a>平日 9:00〜17:00</p>
+    </div>
   </div>
-  <nav class="gnav"><div class="wrap">
-    <a href="https://nakano-taxo.tkcnf.com/">トップページ</a>
-    <a href="https://nakano-taxo.tkcnf.com/office">事務所案内</a>
-    <a href="https://nakano-taxo.tkcnf.com/philosophy">経営理念</a>
-    <a href="https://nakano-taxo.tkcnf.com/service">サービス案内</a>
-    <a href="https://nakano-taxo.tkcnf.com/fee">料金について</a>
-    <a href="./" aria-current="page">ロアくんのつぶやき</a>
-    <a href="https://nakano-taxo.tkcnf.com/form/nakano-taxo/contact">お問合せ</a>
-  </div></nav>
 </header>
+<nav class="gnav" aria-label="メニュー"><div class="wrap">
+  <a href="https://nakano-taxo.tkcnf.com/">トップページ</a>
+  <a href="https://nakano-taxo.tkcnf.com/office">事務所案内</a>
+  <a href="https://nakano-taxo.tkcnf.com/philosophy">経営理念</a>
+  <a href="https://nakano-taxo.tkcnf.com/service">サービス案内</a>
+  <a href="https://nakano-taxo.tkcnf.com/fee">料金について</a>
+  <a href="./" aria-current="page">ロアくんのつぶやき</a>
+  <a href="https://nakano-taxo.tkcnf.com/form/nakano-taxo/contact">お問合せ</a>
+</div></nav>
 
-<main class="narrow">
-  <div class="page-head">
-    <p class="kicker">ロアくんのつぶやき</p>
-  </div>
-
-  <section class="hello">
-    <img src="img/roa_sit.png" alt="看板犬のロアくん" width="222" height="382">
-    <div class="hello-text">
-      <p class="hello-bubble"><b>Hello!</b>僕、ロア。中野徹税理士事務所の看板犬の、黒いフレンチブルドッグだよ。ときどき所長室に出勤して、事務所のみんなを見守っているんだ。<br>税金のこと、経営のこと。所長に聞いてきたことを、ここでつぶやくね。</p>
-      <p class="small">監修：税理士 中野 徹（中野徹税理士事務所）</p>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eng">Loa's Column</p>
+        <h1>ロアくんのつぶやき</h1>
+        <p class="hero-lead">税金と経営のお役立ち情報を、<br>看板犬ロアがやさしくお届けします。</p>
+        <p class="supervisor">監修：税理士 中野 徹</p>
+      </div>
+      <div class="hero-art">
+        <div class="ring"></div>
+        <div class="circle"><img src="img/roa_column_hero.png" alt="ペンとノートを持つ看板犬のロアくん" width="321" height="400"></div>
+        <p class="bubble">むずかしい話も<br>やさしくつぶやくワン！</p>
+        <span class="dot c"></span><span class="dot b"></span>
+      </div>
     </div>
   </section>
 
-  <h1 class="list-title">税金・経営のお役立ち情報</h1>
+  <section class="sec" id="category">
+    <div class="wrap">
+      <div class="sec-head"><p class="eng">Category</p><h2>記事をさがす</h2></div>
+      <!-- ジャンルの切り替え（2026-11-16〜）。記事の li に data-genre を付ける（記号は HP・Instagram運用/genre.py）。記事が無いジャンルのボタンは隠れる -->
+      <nav class="genres" aria-label="ジャンル">
+        <button type="button" data-genre="" aria-pressed="true">すべて</button>
+        <button type="button" data-genre="tax">税金・制度</button>
+        <button type="button" data-genre="keiei">経営のヒント</button>
+        <button type="button" data-genre="marke">ロアくんのマーケ教室</button>
+        <button type="button" data-genre="keiri">経理を楽に</button>
+        <button type="button" data-genre="souzoku">相続</button>
+      </nav>
+    </div>
+  </section>
 
-  <!-- ジャンルの切り替え（2026-11-16〜）。記事の li に data-genre を付ける（記号は HP・Instagram運用/genre.py）。記事が無いジャンルのボタンは隠れる -->
-  <nav class="genres" aria-label="ジャンル">
-    <button type="button" data-genre="" aria-pressed="true">すべて</button>
-    <button type="button" data-genre="tax">税金・制度</button>
-    <button type="button" data-genre="keiei">経営のヒント</button>
-    <button type="button" data-genre="marke">ロアくんのマーケ教室</button>
-    <button type="button" data-genre="keiri">経理を楽に</button>
-    <button type="button" data-genre="souzoku">相続</button>
-  </nav>
+  <section class="sec" id="articles">
+    <div class="wrap">
+      <div class="sec-head"><p class="eng">Latest Articles</p><h2>新着記事</h2></div>
+      <!-- 新しい記事はここに追加（上が最新）。画像は HP・Instagram運用/コラム画像/eyecatch.py で作る。ジャンル名は span.tag にも書く -->
+      <ul class="entries">
+        <li data-genre="marke"><a href="2026-11-marke-01.html">
+          <img src="img/2026-11-marke-01.png" alt="" width="1200" height="630" loading="lazy">
+          <div class="body">
+            <div class="meta"><span class="tag">ロアくんのマーケ教室</span><time datetime="2026-11-16">2026年11月16日</time></div>
+            <h3>チラシやSNSの言葉、思いつきで書いていませんか？ 伝わる言葉の決め方</h3>
+            <p>全部のせのチラシが残らない理由、言葉を考える4つの順番、事実・良さ・うれしいこと</p>
+            <span class="more"><span aria-hidden="true">READ<br>MORE</span></span>
+          </div>
+        </a></li>
+        <li data-genre="tax"><a href="2026-12-inshizei.html">
+          <img src="img/2026-12-inshizei.png" alt="" width="1200" height="630" loading="lazy">
+          <div class="body">
+            <div class="meta"><span class="tag">税金・制度</span><time datetime="2026-11-10">2026年11月10日</time></div>
+            <h3>その書類、印紙はいる？ 知っておきたい印紙税の基本</h3>
+            <p>印紙は書類の中身で決まります。領収書の印紙の額、貼り忘れたとき、減らす方法</p>
+            <span class="more"><span aria-hidden="true">READ<br>MORE</span></span>
+          </div>
+        </a></li>
+        <li data-genre="tax"><a href="2026-11-nenmatsu-chosei.html">
+          <img src="img/2026-11-nenmatsu-chosei.png" alt="" width="1200" height="630" loading="lazy">
+          <div class="body">
+            <div class="meta"><span class="tag">税金・制度</span><time datetime="2026-11-10">2026年11月10日</time></div>
+            <h3>令和8年分の年末調整、ここが変わります</h3>
+            <p>税金がかからない年収の目安、配偶者の要件、書類集めで気をつけたいケース</p>
+            <span class="more"><span aria-hidden="true">READ<br>MORE</span></span>
+          </div>
+        </a></li>
+      </ul>
+      <p class="list-link"><a class="btn" href="#articles">記事一覧をもっと見る</a></p>
+    </div>
+  </section>
 
-  <!-- 新しい記事はここに追加（上が最新）。画像は HP・Instagram運用/コラム画像/eyecatch.py で作る -->
-  <ul class="entries">
-    <li data-genre="marke"><a href="2026-11-marke-01.html">
-      <img src="img/2026-11-marke-01.png" alt="" width="1200" height="630" loading="lazy">
-      <div>
-        <time datetime="2026-11-16">2026年11月16日</time>
-        <h2>チラシやSNSの言葉、思いつきで書いていませんか？ 伝わる言葉の決め方</h2>
-        <p>全部のせのチラシが残らない理由、言葉を考える4つの順番、事実・良さ・うれしいこと</p>
+  <section class="about">
+    <div class="wrap">
+      <div class="about-card">
+        <div class="round pale"><img src="img/roa_column_about.png" alt="名札をつけて寝そべる看板犬のロアくん" width="491" height="400" loading="lazy"></div>
+        <div>
+          <p class="eng">About Loa</p>
+          <h2>ロアくんってだれ？</h2>
+          <p>中野徹税理士事務所の看板犬で、黒いフレンチブルドッグです。税金や経営のちょっとむずかしい話を、毎月わかりやすくつぶやきます。事務所のInstagramや公式LINEでも案内役をしています。</p>
+        </div>
       </div>
-    </a></li>
-    <li data-genre="tax"><a href="2026-12-inshizei.html">
-      <img src="img/2026-12-inshizei.png" alt="" width="1200" height="630" loading="lazy">
-      <div>
-        <time datetime="2026-11-10">2026年11月10日</time>
-        <h2>その書類、印紙はいる？ 知っておきたい印紙税の基本</h2>
-        <p>印紙は書類の中身で決まります。領収書の印紙の額、貼り忘れたとき、減らす方法</p>
-      </div>
-    </a></li>
-    <li data-genre="tax"><a href="2026-11-nenmatsu-chosei.html">
-      <img src="img/2026-11-nenmatsu-chosei.png" alt="" width="1200" height="630" loading="lazy">
-      <div>
-        <time datetime="2026-11-10">2026年11月10日</time>
-        <h2>令和8年分の年末調整、ここが変わります</h2>
-        <p>税金がかからない年収の目安、配偶者の要件、書類集めで気をつけたいケース</p>
-      </div>
-    </a></li>
-  </ul>
+    </div>
+  </section>
 
-  <a class="insta" href="https://www.instagram.com/frenchbulldog_tax_office/">
-    <img src="img/roa_peek.png" alt="" width="271" height="221">
-    <span><b>Instagramもやってるよ</b>@frenchbulldog_tax_office　毎週火曜・木曜に更新</span>
-  </a>
+  <section class="insta">
+    <div class="wrap">
+      <div class="round peach"><img src="img/roa_column_insta.png" alt="スマートフォンを持って手を振る看板犬のロアくん" width="386" height="400" loading="lazy"></div>
+      <div>
+        <p class="eng">Instagram</p>
+        <h2>Instagramもやってるよ</h2>
+        <p class="account">@frenchbulldog_tax_office<br>毎週火曜・木曜に更新</p>
+      </div>
+      <a class="btn peach" href="https://www.instagram.com/frenchbulldog_tax_office/">Instagramを見る</a>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <p class="eng">Contact</p>
+      <h2>税金・経営のご相談は、<br>中野徹税理士事務所へ</h2>
+      <p class="free">初回面談1時間無料</p>
+      <div class="buttons">
+        <a class="btn fill" href="https://nakano-taxo.tkcnf.com/">事務所のホームページへ</a>
+        <a class="btn" href="https://nakano-taxo.tkcnf.com/form/nakano-taxo/contact">お問い合わせ</a>
+      </div>
+      <p class="tel-line">TEL <a href="tel:0792638528">079-263-8528</a>（平日 9:00〜17:00）</p>
+    </div>
+  </section>
 </main>
 
 <script>
@@ -117,8 +173,11 @@
 
 <footer>
   <div class="wrap">
-    <p><b>中野徹税理士事務所</b><br>〒670-0806 兵庫県姫路市増位新町2丁目42番地 荻原ビル202号<br>TEL 079-263-8528　FAX 079-263-8529</p>
-    <p class="small">このページは、<a href="../">合同会社プラクティス</a>のサイト内で運営しています。</p>
+    <div>
+      <a class="logo" href="https://nakano-taxo.tkcnf.com/"><img src="img/logo_shironuki.png" alt="中野徹税理士事務所" width="1306" height="212" loading="lazy"></a>
+      <p>〒670-0806 兵庫県姫路市増位新町2丁目42番地 荻原ビル202号<br>TEL 079-263-8528　／　FAX 079-263-8529</p>
+    </div>
+    <p>運営：<a href="../">合同会社プラクティス</a></p>
   </div>
 </footer>
 </body>
